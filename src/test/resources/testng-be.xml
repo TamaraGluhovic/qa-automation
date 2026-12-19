@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="DemoQA BE Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.qa.demoqa.listeners.TestListener"/>
+    </listeners>
+    <test name="Backend API Tests">
+        <packages>
+            <package name="com.qa.demoqa.be.tests"/>
+        </packages>
+    </test>
+</suite>
