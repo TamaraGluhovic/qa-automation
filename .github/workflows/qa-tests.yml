@@ -1,0 +1,54 @@
+name: QA Automation Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  be-tests:
+    name: Backend API Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run BE test suite
+        run: mvn -B test -Pbe
+      - name: Upload test reports and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: be-test-artifacts
+          path: |
+            target/surefire-reports/
+            target/logs/
+
+  fe-tests:
+    name: Frontend UI Tests (Chrome Headless)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run FE test suite
+        run: mvn -B test -Pfe -Dbrowser=chrome -Dheadless=true
+      - name: Upload reports, logs, and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fe-test-artifacts
+          path: |
+            target/surefire-reports/
+            target/logs/
+            target/screenshots/
