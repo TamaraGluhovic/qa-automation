@@ -136,3 +136,10 @@ After execution:
 - **TestNG HTML/XML reports:** `target/surefire-reports/`
 - **Execution log:** `target/logs/test-execution.log`
 - **Failure screenshots (FE):** `target/screenshots/`
+
+---
+
+## Known Limitations
+- **Public test environment:** `demoqa.com` is a shared public website that occasionally shows ad overlays (handled by `BasePage.removeAdBanners()`) or responds slower than a local environment.
+- **Sequential execution:** Tests currently run sequentially, and `BookStoreFlowTest` uses `dependsOnMethods` because each step depends on the user/book created in the previous step, while negative tests remain independent.
+- **Basic reporting:** Reporting currently uses Maven Surefire/TestNG reports, Logback execution logs, and automatic failure screenshots for FE tests.
