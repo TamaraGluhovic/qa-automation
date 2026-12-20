@@ -77,24 +77,23 @@ public class WebTablesPage extends BasePage {
         return waitForInvisibility(USER_FORM);
     }
 
-    public WebTablesPage clickEdit() {
-        click(EDIT_ICON);
-        waitForVisibility(USER_FORM);
-        return this;
-    }
-
-    private WebTablesPage editForm(String firstName, String department) {
-        type(FIRST_NAME_INPUT, firstName);
-        type(DEPARTMENT_INPUT, department);
-        return this;
-    }
-
-
-    public void editRecord(String firstName, String department){
-        clickEdit();
-        editForm(firstName, department);
-        submitForm();
-        waitForModalToClose();
+    public boolean editRecordByEmail(String email, String firstName, String department) {
+        List<WebElement> rows = findElements(TABLE_ROWS);
+        for (WebElement row : rows) {
+            List<WebElement> cells = row.findElements(TABLE_CELLS);
+            if (cells.size() > 3 && cells.get(3).getText().trim().equalsIgnoreCase(email)) {
+                WebElement editIcon = row.findElement(EDIT_ICON);
+                scrollIntoView(editIcon);
+                jsClick(editIcon);
+                waitForVisibility(USER_FORM);
+                type(FIRST_NAME_INPUT, firstName);
+                type(DEPARTMENT_INPUT, department);
+                submitForm();
+                waitForModalToClose();
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean isModalOpen() {

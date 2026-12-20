@@ -41,12 +41,22 @@ public class WebTablesTest extends BaseFeTest {
         assertThat(record.get(4)).isEqualTo(salary);
         assertThat(record.get(5)).isEqualTo(department);
 
-        page.editRecord("Tamara", "Software QA");
-        List<List<String>> rowsEdited = page.getAllVisibleRowsData();
-        List<String> recordEdited = rowsEdited.get(0);
+        String updatedFirstName = "Tamara";
+        String updatedDepartment = "Software QA";
+        assertThat(page.editRecordByEmail(email, updatedFirstName, updatedDepartment)).isTrue();
 
-        assertThat(recordEdited.get(0)).isEqualTo("Tamara");
-        assertThat(recordEdited.get(5)).isEqualTo( "Software QA");
+        List<List<String>> rowsEdited = page.getAllVisibleRowsData();
+        assertThat(rowsEdited)
+                .as("Edited record should still be the only row matching the email")
+                .hasSize(1);
+
+        List<String> recordEdited = rowsEdited.get(0);
+        assertThat(recordEdited.get(0)).isEqualTo(updatedFirstName);
+        assertThat(recordEdited.get(1)).isEqualTo(lastName);
+        assertThat(recordEdited.get(2)).isEqualTo(age);
+        assertThat(recordEdited.get(3)).isEqualTo(email);
+        assertThat(recordEdited.get(4)).isEqualTo(salary);
+        assertThat(recordEdited.get(5)).isEqualTo(updatedDepartment);
 
         // Cleanup created record
         assertThat(page.deleteRecordByEmail(email)).isTrue();

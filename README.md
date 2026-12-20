@@ -72,7 +72,7 @@ qa-automation/
 | Web Tables | `shouldAddValidRecord` | Positive | Adds valid employee, searches by email, asserts all 6 columns, edits record, deletes row & verifies empty state |
 | Web Tables | `shouldRejectEmptyRequiredFields` | Negative | Submits blank form, asserts modal stays open, `was-validated` class applied, all 6 fields invalid |
 | Web Tables | `shouldRejectInvalidEmailAndNumericFields` | Negative | Submits invalid email + non-numeric age/salary, asserts HTML5 validity fails & row count unchanged |
-| Web Tables | `shouldShowNoRowsWhenSearchingNonExistentRecord` | Negative | Searches random string, asserts 0 rows and `No rows found` message |
+| Web Tables | `shouldShowNoRowsWhenSearchingNonExistentRecord` | Negative | Searches random string, asserts 0 visible rows and empty table state |
 | Upload & Download | `shouldUploadValidFileSuccessfully` | Positive | Uploads generated `.txt` file and verifies displayed `#uploadedFilePath` ends with exact filename |
 | Upload & Download | `shouldDownloadFileSuccessfully` | Positive | Clicks download, explicitly waits for `sampleFile.jpeg`, verifies non-empty size & valid JPEG magic bytes (`FF D8 FF`) |
 
@@ -136,11 +136,3 @@ After execution:
 - **TestNG HTML/XML reports:** `target/surefire-reports/`
 - **Execution log:** `target/logs/test-execution.log`
 - **Failure screenshots (FE):** `target/screenshots/`
-
----
-
-## Known Limitations & Possible Next Steps
-- **Public DemoQA stability:** `demoqa.com` is a shared public environment that occasionally displays third-party ad overlays (handled in `BasePage.removeAdBanners()`) or experiences transient latency.
-- **No Allure / ExtentReports integration yet:** Currently relies on TestNG Surefire reports, Logback logs, and failure screenshots to keep dependencies minimal. Allure TestNG can be added cleanly via listener integration.
-- **Sequential API flow:** `BookStoreFlowTest` uses `dependsOnMethods` because each step operates on the user/book state created by the previous step; negative tests remain independent and isolated.
-- **Future improvements:** Data-driven parameterization via TestNG `@DataProvider` for additional Web Tables edge cases, JSON Schema validation for BE responses, and Docker/Selenium Grid support.

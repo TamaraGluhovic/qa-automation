@@ -49,24 +49,26 @@ public class UploadDownloadTest extends BaseFeTest {
         Path downloadDir = ConfigManager.getDownloadDir();
         FileUtils.cleanDirectory(downloadDir);
 
-        UploadDownloadPage page = new UploadDownloadPage(getDriver())
-                .open()
-                .clickDownload();
+        Path downloadedFile = null;
+        try {
+            UploadDownloadPage page = new UploadDownloadPage(getDriver())
+                    .open()
+                    .clickDownload();
 
-        Path downloadedFile = page.waitForDownloadedFile(downloadDir, EXPECTED_DOWNLOAD_FILE);
+            downloadedFile = page.waitForDownloadedFile(downloadDir, EXPECTED_DOWNLOAD_FILE);
 
-        assertThat(downloadedFile)
-                .as("Downloaded file should exist")
-                .exists()
-                .isRegularFile();
-        assertThat(Files.size(downloadedFile))
-                .as("Downloaded file should not be empty")
-                .isGreaterThan(0L);
-        assertThat(FileUtils.isValidJpegHeader(downloadedFile))
-                .as("Downloaded file should have a valid JPEG header")
-                .isTrue();
-
-        // Cleanup downloaded file
-        FileUtils.deleteQuietly(downloadedFile);
+            assertThat(downloadedFile)
+                    .as("Downloaded file should exist")
+                    .exists()
+                    .isRegularFile();
+            assertThat(Files.size(downloadedFile))
+                    .as("Downloaded file should not be empty")
+                    .isGreaterThan(0L);
+            assertThat(FileUtils.isValidJpegHeader(downloadedFile))
+                    .as("Downloaded file should have a valid JPEG header")
+                    .isTrue();
+        } finally {
+            FileUtils.deleteQuietly(downloadedFile);
+        }
     }
 }

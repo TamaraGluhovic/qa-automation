@@ -34,7 +34,7 @@ public final class TestDataFactory {
         return prefix.toLowerCase() + "." + uniqueSuffix() + "@example.com";
     }
 
-    public static String withoutPassword(){
+    public static String withoutPassword() {
         return "";
     }
 }

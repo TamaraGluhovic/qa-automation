@@ -78,11 +78,6 @@ public class AccountNegativeApiTest extends BaseBeTest {
         assertThat(error.getMessage()).containsIgnoringCase("not authorized");
     }
 
-    @AfterClass(alwaysRun = true)
-    public void cleanUp() {
-        deleteUserQuietly(createdUserId, createdUserToken);
-    }
-
     @Test(groups = {"be", "negative"}, description = "Creating a user without a password must return 400 and error code 1200.")
     public void shouldRejectCreateUserWithoutPassword() {
         UserRequest request = new UserRequest(
@@ -96,5 +91,10 @@ public class AccountNegativeApiTest extends BaseBeTest {
 
         assertThat(error.getCode()).isEqualTo("1200");
         assertThat(error.getMessage()).containsIgnoringCase("UserName and Password required.");
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanUp() {
+        deleteUserQuietly(createdUserId, createdUserToken);
     }
 }
