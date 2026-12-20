@@ -69,14 +69,14 @@ qa-automation/
 ### Frontend (UI) — 6 Tests (3 Positive, 3 Negative)
 | Page | Test Method | Type | What Is Verified |
 |------|-------------|------|------------------|
-| Web Tables | `shouldAddValidRecord` | Positive | Adds valid employee, searches by email, asserts all 6 columns, deletes row & verifies empty state |
+| Web Tables | `shouldAddValidRecord` | Positive | Adds valid employee, searches by email, asserts all 6 columns, edits record, deletes row & verifies empty state |
 | Web Tables | `shouldRejectEmptyRequiredFields` | Negative | Submits blank form, asserts modal stays open, `was-validated` class applied, all 6 fields invalid |
 | Web Tables | `shouldRejectInvalidEmailAndNumericFields` | Negative | Submits invalid email + non-numeric age/salary, asserts HTML5 validity fails & row count unchanged |
 | Web Tables | `shouldShowNoRowsWhenSearchingNonExistentRecord` | Negative | Searches random string, asserts 0 rows and `No rows found` message |
 | Upload & Download | `shouldUploadValidFileSuccessfully` | Positive | Uploads generated `.txt` file and verifies displayed `#uploadedFilePath` ends with exact filename |
 | Upload & Download | `shouldDownloadFileSuccessfully` | Positive | Clicks download, explicitly waits for `sampleFile.jpeg`, verifies non-empty size & valid JPEG magic bytes (`FF D8 FF`) |
 
-### Backend (API) — 13 Tests (8-Step E2E Positive Flow + 5 Negative)
+### Backend (API) — 14 Tests (8-Step E2E Positive Flow + 6 Negative)
 | Class | Test Method | Type | HTTP | Expected Result |
 |-------|-------------|------|------|-----------------|
 | `BookStoreFlowTest` | `shouldCreateNewUser` | Positive | `POST /Account/v1/User` | `201`, valid `userID`, empty books |
@@ -88,6 +88,7 @@ qa-automation/
 | `BookStoreFlowTest` | `shouldRemoveBookFromUserCollection` | Positive | `DELETE /BookStore/v1/Book` | `204` |
 | `BookStoreFlowTest` | `shouldVerifyBookWasRemoved` | Positive | `GET /Account/v1/User/{userId}` | `200`, user's books list is empty |
 | `AccountNegativeApiTest` | `shouldRejectCreateUserWithWeakPassword` | Negative | `POST /Account/v1/User` | `400`, code `1300` |
+| `AccountNegativeApiTest` | `shouldRejectCreateUserWithoutPassword` | Negative | `POST /Account/v1/User` | `400`, code `1200` |
 | `AccountNegativeApiTest` | `shouldRejectDuplicateUserCreation` | Negative | `POST /Account/v1/User` | `406`, code `1204` |
 | `AccountNegativeApiTest` | `shouldRejectGetUserWithoutAuthorization` | Negative | `GET /Account/v1/User/{userId}` | `401`, code `1200` |
 | `BookStoreNegativeApiTest` | `shouldRejectAddBookWithInvalidIsbn` | Negative | `POST /BookStore/v1/Books` | `400`, code `1205` |

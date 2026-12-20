@@ -20,6 +20,7 @@ public class WebTablesPage extends BasePage {
     private static final By TABLE_ROWS = By.cssSelector("table tbody tr");
     private static final By TABLE_CELLS = By.cssSelector("td");
     private static final By DELETE_ICON = By.cssSelector("span[title='Delete']");
+    private static final By EDIT_ICON = By.cssSelector("span[title='Edit']");
 
     // Registration form modal locators
     private static final By USER_FORM = By.id("userForm");
@@ -74,6 +75,26 @@ public class WebTablesPage extends BasePage {
 
     public boolean waitForModalToClose() {
         return waitForInvisibility(USER_FORM);
+    }
+
+    public WebTablesPage clickEdit() {
+        click(EDIT_ICON);
+        waitForVisibility(USER_FORM);
+        return this;
+    }
+
+    private WebTablesPage editForm(String firstName, String department) {
+        type(FIRST_NAME_INPUT, firstName);
+        type(DEPARTMENT_INPUT, department);
+        return this;
+    }
+
+
+    public void editRecord(String firstName, String department){
+        clickEdit();
+        editForm(firstName, department);
+        submitForm();
+        waitForModalToClose();
     }
 
     public boolean isModalOpen() {

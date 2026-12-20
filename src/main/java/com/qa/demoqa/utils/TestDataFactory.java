@@ -33,4 +33,8 @@ public final class TestDataFactory {
     public static String uniqueEmail(String prefix) {
         return prefix.toLowerCase() + "." + uniqueSuffix() + "@example.com";
     }
+
+    public static String withoutPassword(){
+        return "";
+    }
 }

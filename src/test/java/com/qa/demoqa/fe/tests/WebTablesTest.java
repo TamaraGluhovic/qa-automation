@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class WebTablesTest extends BaseFeTest {
 
-    @Test(groups = {"fe", "positive"}, description = "Verify a valid employee record can be added, found, and cleaned up.")
+    @Test(groups = {"fe", "positive"}, description = "Verify a valid employee record can be added, found, edited and cleaned up.")
     public void shouldAddValidRecord() {
         String firstName = "Marko";
         String lastName = "Petrovic";
@@ -40,6 +40,13 @@ public class WebTablesTest extends BaseFeTest {
         assertThat(record.get(3)).isEqualTo(email);
         assertThat(record.get(4)).isEqualTo(salary);
         assertThat(record.get(5)).isEqualTo(department);
+
+        page.editRecord("Tamara", "Software QA");
+        List<List<String>> rowsEdited = page.getAllVisibleRowsData();
+        List<String> recordEdited = rowsEdited.get(0);
+
+        assertThat(recordEdited.get(0)).isEqualTo("Tamara");
+        assertThat(recordEdited.get(5)).isEqualTo( "Software QA");
 
         // Cleanup created record
         assertThat(page.deleteRecordByEmail(email)).isTrue();
